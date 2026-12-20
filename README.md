@@ -2,6 +2,8 @@
 
 Portfolio personal en español, con una sección de proyectos y otra para guardar enlaces útiles. Es un sitio estático: no necesita base de datos ni dependencias de npm.
 
+**Ver el sitio:** https://freixanet.github.io/marcos-web/
+
 ## Añadir proyectos y enlaces
 
 1. Abre [`contenido.json`](contenido.json). Para añadir un proyecto o un enlace, copia uno de los bloques `{ ... }` dentro de `proyectos` o `enlaces` y cambia sus valores.
