@@ -1,6 +1,6 @@
 // Hero «Laminar»: miles de filamentos cruzan el hero de borde a borde. Lejos del foco son tenues
 // y turbulentos; al acercarse se ordenan en una corriente laminar que gira sobre sí misma como una
-// cinta de seda. Por ellos viajan paquetes de luz y unos pocos, en #E8B497, toman un camino más
+// cinta de seda. Por ellos viajan paquetes de luz y unos pocos, en #F4A27E, toman un camino más
 // directo. El cursor aparta la corriente, que lo rodea y se vuelve a cerrar detrás.
 //
 // WebGL2: cada filamento es una tira de líneas calculada entera en el vertex shader (sin estado
@@ -82,7 +82,7 @@ in float vAccent;
 out vec4 o;
 void main() {
   vec3 bone = vec3(0.93, 0.91, 0.87);
-  vec3 accent = vec3(0.910, 0.706, 0.588); // #E8B497
+  vec3 accent = vec3(0.957, 0.635, 0.494); // #F4A27E
   o = vec4(mix(bone, accent, vAccent) * vAlpha, 1.0);
 }`;
 

@@ -30,9 +30,9 @@
   --text-muted: light-dark(#625e53, #bdbdbd);
   --border: light-dark(#d5cfc2, #373737);
   /* Un solo acento, tres usos (ver IDENTIDAD.md): acción y acento sobre oscuro, acento sobre papel, y solo luz. */
-  --ember: #d9977a;
-  --ember-ink: #8f5440;
-  --ember-glow: #e8b497;
+  --ember: #e8875e;
+  --ember-ink: #b4502f;
+  --ember-glow: #f4a27e;
   --accent: light-dark(var(--ember-ink), var(--ember));
   --accent-fg: var(--ember);
   --primary-action: light-dark(var(--ember-ink), var(--ember));
