@@ -7,7 +7,7 @@ import test from 'node:test';
 import { render } from './build.mjs';
 
 const profile = { nombre: 'Marcos', apellido: 'Freixanet', intro: 'Mi portfolio' };
-const project = { titulo: 'Mi proyecto', descripcion: 'Un ejemplo', categoria: 'Test' };
+const project = { titulo: 'Mi proyecto', descripcion: 'Un ejemplo' };
 const shortcut = { titulo: 'Contacto', descripcion: 'Escríbeme' };
 
 test('contact links appear in the header and hero without a footer', () => {
@@ -68,7 +68,7 @@ test('configured links work, and editable content is escaped', () => {
     enlaces: [{ ...shortcut, url: 'mailto:marcos@example.com' }],
   });
   assert.match(html, /A &amp; B &quot;en portada&quot;/);
-  assert.match(html, /<a class="project-card" href="[^"]+" aria-labelledby="project-title-0">[\s\S]*?<h3 id="project-title-0">&lt;Primero&gt; <span class="project-category">\( Test \)<\/span><\/h3>[\s\S]*?<\/a>/);
+  assert.match(html, /<a class="project-card" href="[^"]+" aria-labelledby="project-title-0">[\s\S]*?<h3 id="project-title-0">&lt;Primero&gt;<\/h3>[\s\S]*?<\/a>/);
   assert.match(html, /href="https:\/\/example\.com\/\?a=1&amp;b=2"/);
   assert.match(html, /href="mailto:marcos@example\.com"/);
 });

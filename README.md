@@ -13,7 +13,7 @@ Portfolio personal en español, con una sección de proyectos y otra para guarda
 | Sección | Obligatorios | Opcionales |
 | --- | --- | --- |
 | Presentación | `nombre`, `apellido`, `intro` | `rol`, `contacto` |
-| Cada proyecto | `titulo` | `descripcion`, `categoria`, `url`, `imagen` |
+| Cada proyecto | `titulo` | `descripcion`, `url`, `imagen` |
 | Cada enlace | `titulo` | `descripcion`, `url` |
 
 `rol` aparece destacado en la portada y en la descripción para buscadores. Para mostrar «Escríbeme» en la cabecera y la portada, usa una dirección `mailto:` en `contacto`.
@@ -33,7 +33,6 @@ Ejemplo de archivo completo; para añadir estas entradas sin borrar las tuyas, c
     {
       "titulo": "Bitácora de rutas para iPhone",
       "descripcion": "Guarda rutas y notas incluso sin conexión.",
-      "categoria": "App iOS",
       "imagen": "bitacora.webp"
     }
   ],

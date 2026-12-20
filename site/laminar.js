@@ -101,6 +101,8 @@ export function mountLaminar(canvas) {
     powerPreference: 'high-performance',
   });
   if (!gl || !hero) return () => {};
+  // Se pide ahora: con el contexto perdido, getExtension devuelve null y ya no se podría restaurar.
+  const loseExt = gl.getExtension('WEBGL_lose_context');
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const mobile = matchMedia('(max-width: 760px)');
@@ -295,8 +297,17 @@ export function mountLaminar(canvas) {
   }, { signal: listeners.signal });
   reduced.addEventListener('change', () => { stop(); schedule(); }, { signal: listeners.signal });
   mobile.addEventListener('change', scheduleLayout, { signal: listeners.signal });
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; stop(); }, { signal: listeners.signal });
+  // Safari (sobre todo en iOS) puede perder el contexto WebGL y no devolverlo solo. Se pide la recuperación
+  // de forma explícita, con reintentos, y también al volver a la pestaña.
+  function tryRestore(tries = 0) {
+    if (!lost || tries > 40) return;
+    if (gl.isContextLost()) loseExt?.restoreContext();
+    setTimeout(() => tryRestore(tries + 1), 750);
+  }
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; stop(); tryRestore(); }, { signal: listeners.signal });
   canvas.addEventListener('webglcontextrestored', () => { lost = false; init(); layout(); schedule(); }, { signal: listeners.signal });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && lost) tryRestore(); }, { signal: listeners.signal });
+  window.addEventListener('pageshow', () => { if (lost) tryRestore(); }, { signal: listeners.signal });
 
   hero.addEventListener('pointermove', e => {
     if (!width || !height) return;

@@ -79,11 +79,10 @@ export function localize(value, lang) {
   return value;
 }
 
-function projectCard({ titulo, descripcion, categoria, url, imagen, logo }, i, projectImages, t, base) {
+function projectCard({ titulo, descripcion, url, imagen, logo }, i, projectImages, t, base) {
   const field = `proyectos[${i}]`;
   const title = entryText(titulo, `${field}.titulo`, true);
   const description = entryText(descripcion, `${field}.descripcion`);
-  const category = entryText(categoria, `${field}.categoria`);
   const href = destination(url, `${field}.url`);
   const hasLogo = typeof logo === 'string' && projectImages.has(logo.trim());
   const filename = hasLogo ? logo.trim() : typeof imagen === 'string' ? imagen.trim() : '';
@@ -96,7 +95,7 @@ function projectCard({ titulo, descripcion, categoria, url, imagen, logo }, i, p
       ${cover}
     </div>
     <div class="project-content">
-      <h3${href ? ` id="project-title-${i}"` : ''}>${title}${category ? ` <span class="project-category">( ${category} )</span>` : ''}</h3>
+      <h3${href ? ` id="project-title-${i}"` : ''}>${title}</h3>
       ${description ? `<p>${description}</p>` : ''}
     </div>
     ${href ? '</a>' : '</div>'}

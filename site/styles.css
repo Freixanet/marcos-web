@@ -144,7 +144,6 @@ a.project-card:active { transform: scale(0.985); }
 .project-logo img[src$="/logo-unshot.svg"] { object-fit: contain; background: #1c1b1a; }
 .project-logo img[src$="/logo-alice.png"] { object-fit: contain; background: #0b0b0c; }
 .project-content { position: relative; background: linear-gradient(160deg, light-dark(#fffefb, #181716), light-dark(#fffefb, #121110)); display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 20px; }
-.project-category { display: none; }
 .project-content h3 { font-size: clamp(1.25rem, 2vw, 1.57rem); font-weight: 400; letter-spacing: -.035em; transition: color .16s ease; }
 .project-content h3 + p { margin: 8px 0 0; color: var(--text-muted); line-height: 1.5; }
 a.project-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -178,8 +177,6 @@ a.shortcut { transition: border-color .16s ease; }
 }
 
 @media (max-width: 760px) {
-  .project-content h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 2px .4rem; }
-  .project-category { display: inline-block; font: 400 .75rem/1.3 var(--font); letter-spacing: normal; color: var(--accent); }
   .project-grid { grid-template-columns: 1fr; gap: 12px; }
   .project-card { display: grid; grid-template-columns: min(30%, 180px) minmax(0, 1fr); }
   .project-art { aspect-ratio: auto; }
