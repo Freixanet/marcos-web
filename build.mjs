@@ -208,7 +208,7 @@ export function render(data, { url = siteUrl, styles, projectImages = new Set(),
         </div>
       </div>
     </section>
-    <section class="shell work" id="proyectos" aria-labelledby="proyectos-titulo">
+    <section class="shell work" id="proyectos" data-reveal aria-labelledby="proyectos-titulo">
       <div class="section-head">
         <div>
           <p class="mono kicker">${t.workKicker}</p>
@@ -231,6 +231,7 @@ export function render(data, { url = siteUrl, styles, projectImages = new Set(),
   </main>
   <script type="module" src="${base}hero.js"></script>
   <script type="module" src="${base}laminar.js"></script>
+  <script type="module" src="${base}reveal.js"></script>
 </body>
 </html>
 `;

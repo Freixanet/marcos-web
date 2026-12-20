@@ -58,6 +58,10 @@ html[data-theme="dark"] { color-scheme: dark; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: #000; }
 main { background: var(--bg); }
 body { margin: 0; background: #000; color: var(--text); font-family: var(--font); }
+/* Revelado al hacer scroll (reveal.js). Solo se oculta si hay JavaScript y no se pide reducir movimiento. */
+[data-reveal] { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+.reveal-ready [data-reveal]:not(.is-revealed) { opacity: 0; transform: translateY(18px); }
+
 /* Textos no seleccionables para una presentación limpia. Accesibilidad: esto no afecta a lectores de pantalla ni al zoom.
    Los enlaces (p. ej. el email de contacto) y los campos de texto siguen permitiendo seleccionar y copiar,
    y el menú de mantener pulsado de los enlaces no se toca. */
