@@ -4,7 +4,7 @@
 html:not(.menu-open) .masthead:has(+ main .laminar-field) {
   color-scheme: dark;
   --bg: #000;
-  --primary-action: var(--ember); /* contraste 7,4:1 con el texto oscuro */
+  --primary-action: var(--ember); /* contraste >7:1 con el texto oscuro */
 }
 .hero:has(.laminar-field) {
   position: relative;

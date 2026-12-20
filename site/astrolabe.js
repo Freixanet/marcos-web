@@ -1,6 +1,6 @@
 // mobileOffsetY is measured in CSS pixels and clamped to the available safe zone.
 export const CONFIG = {
-  accentColor: "#FFA470",
+  accentColor: "#E8B497",
   speed: 1,
   opacity: 1,
   complexity: 1,

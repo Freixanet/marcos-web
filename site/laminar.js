@@ -1,6 +1,6 @@
 // Hero «Laminar»: miles de filamentos cruzan el hero de borde a borde. Lejos del foco son tenues
 // y turbulentos; al acercarse se ordenan en una corriente laminar que gira sobre sí misma como una
-// cinta de seda. Por ellos viajan paquetes de luz y unos pocos, en #FFA470, toman un camino más
+// cinta de seda. Por ellos viajan paquetes de luz y unos pocos, en #E8B497, toman un camino más
 // directo. El cursor aparta la corriente, que lo rodea y se vuelve a cerrar detrás.
 //
 // WebGL2: cada filamento es una tira de líneas calculada entera en el vertex shader (sin estado
@@ -82,7 +82,7 @@ in float vAccent;
 out vec4 o;
 void main() {
   vec3 bone = vec3(0.93, 0.91, 0.87);
-  vec3 accent = vec3(1.0, 0.643, 0.439); // #FFA470
+  vec3 accent = vec3(0.910, 0.706, 0.588); // #E8B497
   o = vec4(mix(bone, accent, vAccent) * vAlpha, 1.0);
 }`;
 
@@ -111,8 +111,7 @@ export function mountLaminar(canvas) {
   let M = 0, count = 0, builtFor = null;
   let width = 0, height = 0, heroLeft = 0, heroTop = 0;
   let raf = 0, resizeRaf = 0, lastFrame = 0;
-  let clock = 20, scrolling = false, scrollTimer = 0;
-  const touch = matchMedia('(pointer: coarse)');
+  let clock = 20;
   let visible = true, menuOpen = false, lost = false;
   const focus = [0.7, 0.38], rect = [0, 0, 0, 0];
   const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, on: 0, ton: 0 };
@@ -258,7 +257,7 @@ export function mountLaminar(canvas) {
   function schedule() {
     if (raf || lost) return;
     if (reduced.matches) { lastFrame = 0; frame(start + 12000); return; }
-    if (visible && !menuOpen && !scrolling && !document.hidden) raf = requestAnimationFrame(tick);
+    if (visible && !menuOpen && !document.hidden) raf = requestAnimationFrame(tick);
   }
 
   function stop() {
@@ -307,19 +306,14 @@ export function mountLaminar(canvas) {
     pointer.ton = 1;
   }, passive);
   hero.addEventListener('pointerleave', () => { pointer.ton = 0; }, passive);
-  // En pantallas táctiles se pausa mientras dura el desplazamiento, para que el scroll vaya fluido en el móvil.
-  window.addEventListener('scroll', () => {
-    if (!touch.matches) return;
-    if (!scrolling) { scrolling = true; stop(); }
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => { scrolling = false; schedule(); }, 140);
-  }, passive);
+  // Al empezar un desplazamiento táctil el navegador cancela el gesto (pointercancel) en vez de soltarlo (pointerup).
+  // Sin escuchar ambos, el puntero quedaba fijado sobre los filamentos y la animación se congelaba.
   hero.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') pointer.ton = 0; }, passive);
+  hero.addEventListener('pointercancel', () => { pointer.ton = 0; }, passive);
 
   function destroy() {
     stop();
     cancelAnimationFrame(resizeRaf);
-    clearTimeout(scrollTimer);
     listeners.abort();
     resizer.disconnect();
     seen.disconnect();
